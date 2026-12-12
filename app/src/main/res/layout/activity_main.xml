@@ -20,5 +20,11 @@
         android:text="עדיין לא נבחר פריט"
         android:textSize="20sp"
         android:freezesText="true" />
+    <Button
+        android:id="@+id/btnClear"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="נקה הודעה" />
 
 </LinearLayout>

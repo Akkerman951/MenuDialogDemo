@@ -10,6 +10,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.example.menudialogdemo.databinding.ActivityMainBinding;
+import android.view.View;
+import androidx.appcompat.app.AlertDialog;
+import android.content.DialogInterface;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -31,6 +34,12 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        binding.btnClear.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showClearDialog();
+            }
+        });
     }
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -48,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
             binding.tvStatus.setText("בחרת: אודות");
             return true;
         } else if (id == R.id.action_exit) {
+            showExitDialog();
             binding.tvStatus.setText("בחרת: יציאה");
             return true;
         }  else if (id == R.id.action_change_theme) {
@@ -66,5 +76,26 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
         return super.onOptionsItemSelected(item);
+    }
+    private void showClearDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("ניקוי הודעה")
+                .setMessage("לנקות את ההודעה שעל המסך?")
+                .setPositiveButton("כן", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        binding.tvStatus.setText("");
+                    }
+                })
+                .setNegativeButton("לא", null)
+                .show();
+    }
+    private void showExitDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("יציאה")
+                .setMessage("לצאת מהאפליקציה?")
+                .setPositiveButton("כן", (dialog, which) -> finish())
+                .setNegativeButton("לא", null)
+                .show();
     }
 }
